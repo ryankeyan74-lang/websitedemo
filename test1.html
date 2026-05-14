@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Fromage — The World of Cheese</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F0E3;
+    --warm-white: #FDF8F0;
+    --amber: #C8832A;
+    --amber-light: #E9AA55;
+    --amber-deep: #8B5A1A;
+    --burgundy: #6B2737;
+    --burgundy-light: #9B4455;
+    --bark: #3D2B1F;
+    --text-dark: #2A1E14;
+    --text-mid: #5C4430;
+    --text-light: #9C7E65;
+    --rule: #D4B896;
+    --cheese-yellow: #EEC850;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--text-dark);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--bark);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(200,131,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 80% at 10% 80%, rgba(107,39,55,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.35em;
+    color: var(--amber-light);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247,240,227,0.6);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--amber-light); }
+
+  .hero-body {
+    display: flex;
+    align-items: center;
+    padding: 0 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-text { max-width: 680px; }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+
+  .hero-desc {
+    font-size: 0.85rem;
+    font-weight: 300;
+    color: rgba(247,240,227,0.55);
+    line-height: 1.9;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    border-bottom: 1px solid var(--amber);
+    padding-bottom: 0.25rem;
+    transition: color 0.3s, border-color 0.3s;
+  }
+
+  .hero-cta:hover { color: var(--amber-light); border-color: var(--amber-light); }
+
+  .hero-wheel {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(500px, 45vw);
+    height: min(500px, 45vw);
+    border-radius: 50%;
+    background: conic-gradient(
+      #E8B84B 0deg 60deg,
+      #C8832A 60deg 120deg,
+      #D4A03A 120deg 180deg,
+      #B07020 180deg 240deg,
+      #E8B84B 240deg 300deg,
+      #C8832A 300deg 360deg
+    );
+    box-shadow: inset 0 0 80px rgba(42,30,20,0.4), 0 0 120px rgba(200,131,42,0.15);
+    opacity: 0.85;
+  }
+
+  .hero-wheel::after {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #E8C870 0%, #C8832A 60%, #8B5A1A 100%);
+    box-shadow: inset 0 0 40px rgba(42,30,20,0.5);
+  }
+
+  .hero-footer {
+    padding: 2rem 4rem;
+    display: flex;
+    gap: 4rem;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(247,240,227,0.08);
+  }
+
+  .hero-stat .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--amber-light);
+    line-height: 1;
+  }
+
+  .hero-stat .label {
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247,240,227,0.4);
+    margin-top: 0.3rem;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: var(--amber);
+    padding: 1.2rem 4rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    overflow: hidden;
+  }
+
+  .intro-strip-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--bark);
+    white-space: nowrap;
+    animation: marquee 30s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 40px;
+    background: var(--amber);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── CHEESE TYPES GRID ── */
+  .types-section { background: var(--cream); }
+
+  .types-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 5rem;
+    align-items: end;
+  }
+
+  .types-intro {
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .cheeses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .cheese-card {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+    cursor: default;
+  }
+
+  .cheese-card:hover { background: var(--bark); }
+
+  .cheese-card:hover .cheese-name,
+  .cheese-card:hover .cheese-origin,
+  .cheese-card:hover .cheese-desc { color: var(--cream); }
+
+  .cheese-card:hover .cheese-tag { background: var(--amber); color: var(--bark); }
+
+  .cheese-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cheese-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+    transition: color 0.4s;
+  }
+
+  .cheese-origin {
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    transition: color 0.4s;
+  }
+
+  .cheese-desc {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    transition: color 0.4s;
+    font-weight: 300;
+  }
+
+  .cheese-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber-deep);
+    background: rgba(200,131,42,0.12);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* cheese circle colors */
+  .c1 { background: linear-gradient(135deg, #F5D78A, #C8832A); }
+  .c2 { background: linear-gradient(135deg, #EEE5D8, #A08060); }
+  .c3 { background: linear-gradient(135deg, #E8D4B0, #8B6040); }
+  .c4 { background: linear-gradient(135deg, #B8C890, #6B7840); }
+  .c5 { background: linear-gradient(135deg, #F0E0C0, #C09060); }
+  .c6 { background: linear-gradient(135deg, #D0B890, #705030); }
+
+  /* ── PAIRING SECTION ── */
+  .pairings-section {
+    background: var(--bark);
+    color: var(--cream);
+  }
+
+  .pairings-section .section-title { color: var(--cream); }
+
+  .pairings-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+
+  .pairing-intro {
+    font-size: 0.85rem;
+    color: rgba(247,240,227,0.6);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  .pairings-list { display: flex; flex-direction: column; gap: 1px; }
+
+  .pairing-item {
+    display: grid;
+    grid-template-columns: 60px 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(247,240,227,0.1);
+    transition: background 0.3s;
+  }
+
+  .pairing-item:first-child { border-top: 1px solid rgba(247,240,227,0.1); }
+
+  .pairing-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: rgba(247,240,227,0.2);
+    line-height: 1;
+  }
+
+  .pairing-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  .pairing-info p {
+    font-size: 0.78rem;
+    color: rgba(247,240,227,0.5);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .pairing-badge {
+    font-size: 0.58rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid rgba(200,131,42,0.4);
+    padding: 0.3rem 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* ── FACTS SECTION ── */
+  .facts-section { background: var(--warm-white); }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .fact-item { position: relative; padding-left: 1.5rem; }
+
+  .fact-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    width: 3px;
+    height: 2rem;
+    background: var(--amber);
+  }
+
+  .fact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--text-dark);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .fact-unit {
+    font-size: 1rem;
+    color: var(--amber);
+  }
+
+  .fact-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* ── REGIONS ── */
+  .regions-section { background: var(--cream); }
+
+  .regions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  .region-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    align-items: start;
+    padding: 2.5rem;
+    background: var(--warm-white);
+    border-left: 3px solid var(--amber);
+  }
+
+  .region-flag {
+    width: 120px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--amber);
+    background: rgba(200,131,42,0.08);
+  }
+
+  .region-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 0.4rem;
+  }
+
+  .region-sub {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.8rem;
+  }
+
+  .region-desc {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .region-cheeses {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .region-cheese-tag {
+    font-size: 0.6rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    border: 1px solid var(--rule);
+    padding: 0.2rem 0.6rem;
+  }
+
+  /* ── QUOTE SECTION ── */
+  .quote-section {
+    background: var(--amber-deep);
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    line-height: 0.5;
+    color: rgba(255,255,255,0.15);
+    margin-bottom: 1rem;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+  }
+
+  .quote-attr {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(247,240,227,0.5);
+  }
+
+  /* ── HOW TO TASTE ── */
+  .taste-section { background: var(--warm-white); }
+
+  .taste-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    border: 1px solid var(--rule);
+  }
+
+  .taste-step {
+    padding: 2.5rem 1.5rem;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .taste-step:last-child { border-right: none; }
+
+  .taste-step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(200,131,42,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .taste-step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 0.6rem;
+  }
+
+  .taste-step-desc {
+    font-size: 0.78rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text-dark);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--amber-light);
+    margin-bottom: 1rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.75rem;
+    color: rgba(247,240,227,0.4);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .footer-col-title {
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(247,240,227,0.5);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--amber-light); }
+
+  .footer-bottom {
+    background: var(--bark);
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 0.65rem;
+    color: rgba(247,240,227,0.25);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── DIVIDER ── */
+  .rule-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem 0;
+    color: var(--rule);
+  }
+
+  .rule-divider::before, .rule-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .rule-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--amber);
+    transform: rotate(45deg);
+  }
+
+  @media (max-width: 900px) {
+    .hero-nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero-body { padding: 0 2rem; }
+    .hero-wheel { display: none; }
+    .hero-footer { padding: 1.5rem 2rem; gap: 2rem; flex-wrap: wrap; }
+    section { padding: 5rem 2rem; }
+    .types-header { grid-template-columns: 1fr; }
+    .cheeses-grid { grid-template-columns: repeat(2, 1fr); }
+    .pairings-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .facts-grid { grid-template-columns: repeat(2, 1fr); }
+    .regions-grid { grid-template-columns: 1fr; }
+    .taste-steps { grid-template-columns: repeat(2, 1fr); }
+    .taste-step { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+    footer { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 2rem; }
+    .footer-bottom { padding: 1rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    .intro-strip { padding: 1rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <nav class="hero-nav">
+    <div class="nav-logo">Le Fromage</div>
+    <ul class="nav-links">
+      <li><a href="#types">Varieties</a></li>
+      <li><a href="#pairings">Pairings</a></li>
+      <li><a href="#regions">Regions</a></li>
+      <li><a href="#taste">How to Taste</a></li>
+    </ul>
+  </nav>
+  <div class="hero-body">
+    <div class="hero-text">
+      <div class="hero-eyebrow">The Art of Cheese</div>
+      <h1 class="hero-title">The World<br>in a <em>Wheel</em></h1>
+      <p class="hero-desc">From ancient caves to modern cellars, cheese is one of humanity's oldest and most diverse foods — a living, breathing expression of place, tradition, and time.</p>
+      <a href="#types" class="hero-cta">Explore Varieties &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-wheel"></div>
+  <div class="hero-footer">
+    <div class="hero-stat"><div class="num">1,800+</div><div class="label">Named Varieties</div></div>
+    <div class="hero-stat"><div class="num">10,000</div><div class="label">Years of History</div></div>
+    <div class="hero-stat"><div class="num">40+</div><div class="label">Countries Producing</div></div>
+    <div class="hero-stat"><div class="num">22M</div><div class="label">Tonnes Made Yearly</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="intro-strip">
+  <div class="intro-strip-text">
+    &nbsp;&nbsp;&nbsp;&nbsp;Brie de Meaux &nbsp;·&nbsp; Parmigiano-Reggiano &nbsp;·&nbsp; Roquefort &nbsp;·&nbsp; Gruyère &nbsp;·&nbsp; Manchego &nbsp;·&nbsp; Stilton &nbsp;·&nbsp; Pecorino Romano &nbsp;·&nbsp; Comté &nbsp;·&nbsp; Époisses &nbsp;·&nbsp; Mozzarella di Bufala &nbsp;·&nbsp; Cheddar &nbsp;·&nbsp; Emmental &nbsp;·&nbsp; Camembert &nbsp;·&nbsp; Gorgonzola &nbsp;·&nbsp; Halloumi &nbsp;·&nbsp; Taleggio &nbsp;&nbsp;&nbsp;&nbsp;
+    &nbsp;&nbsp;&nbsp;&nbsp;Brie de Meaux &nbsp;·&nbsp; Parmigiano-Reggiano &nbsp;·&nbsp; Roquefort &nbsp;·&nbsp; Gruyère &nbsp;·&nbsp; Manchego &nbsp;·&nbsp; Stilton &nbsp;·&nbsp; Pecorino Romano &nbsp;·&nbsp; Comté &nbsp;·&nbsp; Époisses &nbsp;·&nbsp; Mozzarella di Bufala &nbsp;·&nbsp; Cheddar &nbsp;·&nbsp; Emmental &nbsp;·&nbsp; Camembert &nbsp;·&nbsp; Gorgonzola &nbsp;·&nbsp; Halloumi &nbsp;·&nbsp; Taleggio &nbsp;&nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<!-- CHEESE TYPES -->
+<section id="types" class="types-section">
+  <div class="types-header">
+    <div>
+      <div class="section-label">A Field Guide</div>
+      <h2 class="section-title">Six Great<br>Families</h2>
+    </div>
+    <p class="types-intro">All cheese begins the same way — milk is acidified, coagulated, and drained. What happens next creates infinite variety. Age, mould, washing, pressing, and stretching each open entirely different worlds of flavour and texture. Here are the six fundamental families every cheese lover should know.</p>
+  </div>
+
+  <div class="cheeses-grid">
+    <div class="cheese-card">
+      <div class="cheese-circle c1"></div>
+      <div class="cheese-origin">Soft · Bloomy Rind</div>
+      <div class="cheese-name">Brie</div>
+      <p class="cheese-desc">Velvety white penicillium rind encasing a supple, buttery interior. Earthy mushroom aromas, mild acidity. Best served at room temperature.</p>
+      <span class="cheese-tag">Cow's Milk</span>
+    </div>
+    <div class="cheese-card">
+      <div class="cheese-circle c2"></div>
+      <div class="cheese-origin">Blue · Internally Moulded</div>
+      <div class="cheese-name">Roquefort</div>
+      <p class="cheese-desc">King of French blues, aged in the limestone caves of Combalou. Crumbly, moist, explosively piquant with a salty mineral finish.</p>
+      <span class="cheese-tag">Sheep's Milk</span>
+    </div>
+    <div class="cheese-card">
+      <div class="cheese-circle c3"></div>
+      <div class="cheese-origin">Hard · Aged</div>
+      <div class="cheese-name">Parmigiano</div>
+      <p class="cheese-desc">Italy's golden standard — minimum 12 months aged, developing crystalline tyrosine deposits and a deep, savoury umami richness.</p>
+      <span class="cheese-tag">Cow's Milk</span>
+    </div>
+    <div class="cheese-card">
+      <div class="cheese-circle c4"></div>
+      <div class="cheese-origin">Semi-Soft · Washed Rind</div>
+      <div class="cheese-name">Époisses</div>
+      <p class="cheese-desc">Washed in Marc de Bourgogne brandy, developing an assertive orange rind. Famously pungent outside, gloriously creamy within.</p>
+      <span class="cheese-tag">Cow's Milk</span>
+    </div>
+    <div class="cheese-card">
+      <div class="cheese-circle c5"></div>
+      <div class="cheese-origin">Semi-Hard · Pressed</div>
+      <div class="cheese-name">Gruyère</div>
+      <p class="cheese-desc">The great Swiss mountain cheese. Nutty, sweet, with a slightly grainy texture. Essential for fondue, and sublime on a cheeseboard.</p>
+      <span class="cheese-tag">Cow's Milk</span>
+    </div>
+    <div class="cheese-card">
+      <div class="cheese-circle c6"></div>
+      <div class="cheese-origin">Fresh · Unaged</div>
+      <div class="cheese-name">Burrata</div>
+      <p class="cheese-desc">Mozzarella shell concealing a heart of cream and curd stracciatella. Indulgently rich, delicate, meant for immediate enjoyment.</p>
+      <span class="cheese-tag">Cow's Milk</span>
+    </div>
+  </div>
+</section>
+
+<!-- PAIRINGS -->
+<section id="pairings" class="pairings-section">
+  <div class="section-label">Art & Science</div>
+  <h2 class="section-title">The Perfect Pairing</h2>
+
+  <div class="pairings-layout">
+    <p class="pairing-intro">The guiding principle is balance — a salty, tangy cheese craves sweetness; a rich, fatty one needs acidity to cut through. Local pairings evolved over centuries for good reason: what grows together, goes together.</p>
+    <div class="pairings-list">
+      <div class="pairing-item">
+        <div class="pairing-num">01</div>
+        <div class="pairing-info">
+          <h3>Brie & Champagne</h3>
+          <p>The high acidity of Champagne cuts through Brie's fat, while its bubbles cleanse the palate between each creamy bite.</p>
+        </div>
+        <span class="pairing-badge">Classic</span>
+      </div>
+      <div class="pairing-item">
+        <div class="pairing-num">02</div>
+        <div class="pairing-info">
+          <h3>Roquefort & Sauternes</h3>
+          <p>Salt meets honey. This famous Bordeaux pairing balances the blue's fierce saltiness with concentrated sweetness and apricot notes.</p>
+        </div>
+        <span class="pairing-badge">Legendary</span>
+      </div>
+      <div class="pairing-item">
+        <div class="pairing-num">03</div>
+        <div class="pairing-info">
+          <h3>Manchego & Quince Paste</h3>
+          <p>Membrillo's floral sweetness amplifies Manchego's nutty, lanolin notes — a staple of the Spanish tapas table for centuries.</p>
+        </div>
+        <span class="pairing-badge">Traditional</span>
+      </div>
+      <div class="pairing-item">
+        <div class="pairing-num">04</div>
+        <div class="pairing-info">
+          <h3>Aged Cheddar & Ale</h3>
+          <p>A British institution. Caramelised malt sweetness echoes the cheese's crystalline depth; hop bitterness provides a refreshing contrast.</p>
+        </div>
+        <span class="pairing-badge">Beloved</span>
+      </div>
+      <div class="pairing-item">
+        <div class="pairing-num">05</div>
+        <div class="pairing-info">
+          <h3>Stilton & Port</h3>
+          <p>The classic winter pairing. Fortified sweetness, dried fruit, and tannin tame the blue's intensity into something extraordinary.</p>
+        </div>
+        <span class="pairing-badge">Festive</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts-section">
+  <div class="section-label">Did You Know</div>
+  <h2 class="section-title">Cheese by Numbers</h2>
+  <div class="facts-grid">
+    <div class="fact-item">
+      <div class="fact-num">400 <span class="fact-unit">kg</span></div>
+      <div class="fact-label">Of milk to make<br>one wheel of Parmigiano</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">24 <span class="fact-unit">mo</span></div>
+      <div class="fact-label">Minimum ageing for<br>Comté Grand Cru</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">96 <span class="fact-unit">%</span></div>
+      <div class="fact-label">Of Parmigiano made<br>in just five Italian provinces</div>
+    </div>
+    <div class="fact-item">
+      <div class="fact-num">700 <span class="fact-unit">+</span></div>
+      <div class="fact-label">Distinct British cheese<br>varieties on record</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-mark">&ldquo;</div>
+  <p class="quote-text">A cheese may disappoint. It may be dull, it may be naive, it may be oversophisticated. Yet it remains cheese — milk's leap toward immortality.</p>
+  <div class="quote-attr">— Clifton Fadiman, Author & Critic</div>
+</div>
+
+<!-- REGIONS -->
+<section id="regions" class="regions-section">
+  <div class="section-label">Geography</div>
+  <h2 class="section-title">Great Cheese<br>Regions</h2>
+  <p style="font-size:0.85rem; color:var(--text-mid); max-width:600px; margin-top:0.5rem; font-weight:300; line-height:1.9;">Terroir — that untranslatable French concept of place — shapes cheese as profoundly as wine. The pastures, climate, and traditions of a region leave their mark on every wheel.</p>
+
+  <div class="regions-grid">
+    <div class="region-card">
+      <div class="region-flag">FR</div>
+      <div>
+        <div class="region-name">France</div>
+        <div class="region-sub">The Motherland</div>
+        <p class="region-desc">Over 1,200 named varieties, with 46 AOC-protected cheeses. Every region has its signature — Normandy its camembert, Auvergne its blues, Burgundy its washed rinds.</p>
+        <div class="region-cheeses">
+          <span class="region-cheese-tag">Comté</span>
+          <span class="region-cheese-tag">Brie</span>
+          <span class="region-cheese-tag">Roquefort</span>
+          <span class="region-cheese-tag">Reblochon</span>
+          <span class="region-cheese-tag">Munster</span>
+        </div>
+      </div>
+    </div>
+    <div class="region-card">
